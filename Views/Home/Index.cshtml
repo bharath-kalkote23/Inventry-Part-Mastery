@@ -1,0 +1,61 @@
+@{
+    ViewData["Title"] = "Dashboard";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var lowStock = ViewBag.LowStock as List<InventoryPartMastery.Models.Part>;
+}
+<div class="row g-3">
+  <div class="col-md-4">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title">Total Parts</h5>
+        <p class="display-6">@ViewBag.TotalParts</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title">Total Quantity</h5>
+        <p class="display-6">@ViewBag.TotalQty</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title">Quick Actions</h5>
+        <a class="btn btn-primary" href="/Parts/Create">+ Add Part</a>
+        <a class="btn btn-outline-secondary" href="/Parts">View Parts</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="mt-4">
+  <h4>Low Stock (≤ 5)</h4>
+  @if (lowStock != null && lowStock.Count > 0)
+  {
+      <div class="table-responsive">
+        <table class="table table-striped">
+            <thead><tr><th>Part No</th><th>Name</th><th>Location</th><th>Bin</th><th>Qty</th><th></th></tr></thead>
+            <tbody>
+            @foreach (var p in lowStock)
+            {
+                <tr>
+                    <td>@p.PartNo</td>
+                    <td>@p.PartName</td>
+                    <td>@p.PartLocation</td>
+                    <td>@p.PartBin</td>
+                    <td>@p.Quantity</td>
+                    <td><a class="btn btn-sm btn-outline-primary" href="/Parts/Edit/@p.PartNo">Update</a></td>
+                </tr>
+            }
+            </tbody>
+        </table>
+      </div>
+  }
+  else
+  {
+      <div class="alert alert-success">No low-stock items 🎉</div>
+  }
+</div>

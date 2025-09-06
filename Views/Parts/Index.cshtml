@@ -1,0 +1,39 @@
+@model IEnumerable<InventoryPartMastery.Models.Part>
+@{
+    ViewData["Title"] = "Parts";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div class="d-flex align-items-center justify-content-between mb-3">
+  <h2>Parts</h2>
+  <a class="btn btn-primary" href="/Parts/Create">+ Add Part</a>
+</div>
+<form class="mb-3" method="get">
+  <div class="input-group">
+    <input type="text" name="search" value="@ViewBag.Search" class="form-control" placeholder="Search by Part No or Name" />
+    <button class="btn btn-outline-secondary" type="submit">Search</button>
+  </div>
+</form>
+<div class="table-responsive">
+<table class="table table-striped table-hover">
+  <thead>
+    <tr><th>Part No</th><th>Name</th><th>Location</th><th>Bin</th><th class="text-end">Qty</th><th></th></tr>
+  </thead>
+  <tbody>
+  @foreach (var item in Model)
+  {
+    <tr>
+      <td>@item.PartNo</td>
+      <td>@item.PartName</td>
+      <td>@item.PartLocation</td>
+      <td>@item.PartBin</td>
+      <td class="text-end">@item.Quantity</td>
+      <td class="text-nowrap">
+        <a class="btn btn-sm btn-outline-primary" href="/Parts/Edit/@item.PartNo">Edit</a>
+        <a class="btn btn-sm btn-outline-info" href="/Parts/Details/@item.PartNo">Details</a>
+        <a class="btn btn-sm btn-outline-danger" href="/Parts/Delete/@item.PartNo">Delete</a>
+      </td>
+    </tr>
+  }
+  </tbody>
+</table>
+</div>

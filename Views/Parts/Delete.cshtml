@@ -1,0 +1,11 @@
+@model InventoryPartMastery.Models.Part
+@{
+    ViewData["Title"] = "Delete Part";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<h2>Delete Part</h2>
+<div class="alert alert-warning">Are you sure you want to delete <strong>@Model.PartNo</strong> - @Model.PartName ?</div>
+<form method="post">
+  <button class="btn btn-danger" type="submit">Delete</button>
+  <a class="btn btn-secondary" href="/Parts">Cancel</a>
+</form>
